@@ -1,0 +1,33 @@
+<div class="menu-container">
+    <div class="header">
+        <div class="current-section">Раздел: {{ selectedSection?.title }}</div>
+        <div class="stats">
+            <span>Выбрано пунктов: {{ selectedCount }}</span>
+            <span class="total">Общее значение: {{ totalValue }}</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="sidebar">
+            <ul>
+                <li *ngFor="let section of sections" [class.active]="section === selectedSection"
+                    (click)="selectSection(section)">
+                    <span *ngIf="section === selectedSection">></span>
+                    {{ section.title }}
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-area">
+            <div *ngIf="selectedSection">
+                <div class="item" *ngFor="let item of selectedSection.items">
+                    <label>
+                        <input type="checkbox" [(ngModel)]="item.selected">
+                        {{ item.name }}
+                    </label>
+                    <div class="value">Value: {{ item.value }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
